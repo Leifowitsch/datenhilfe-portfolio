@@ -62,6 +62,8 @@ Danach liegt die bereinigte Ergebnisdatei hier:
 sample_data/bereinigte_bestellungen.xlsx
 ```
 
+Die Datei enthält eine Übersicht, die bereinigten Bestellungen, die originalen Kunden-, Produkt- und Bestelldaten sowie ein Blatt mit entfernten Duplikaten. Alle Daten sind fiktive Demo-Daten.
+
 ## GitHub Pages veröffentlichen
 
 1. Neues GitHub-Repository erstellen oder ein vorhandenes Repository verwenden.

@@ -553,19 +553,42 @@ h3 {
 }
 
 .sheet-tab {
+  appearance: none;
+  cursor: pointer;
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
   background: #e6ebe1;
   color: var(--muted);
+  font: inherit;
   font-size: 0.9rem;
   font-weight: 700;
 }
 
+.sheet-tab:hover {
+  color: var(--text);
+  background: #eef2e9;
+}
+
 .sheet-tab.active {
+  position: relative;
   background: var(--surface);
   color: var(--accent-dark);
+}
+
+.sheet-tab.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--surface);
+  content: "";
+}
+
+.sheet-panel[hidden] {
+  display: none;
 }
 
 .preview-summary {
@@ -614,6 +637,22 @@ h3 {
   color: var(--muted);
 }
 
+.source-note {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+  background: #fbfaf7;
+}
+
+.source-note strong {
+  color: var(--text);
+}
+
+.source-note span {
+  color: var(--muted);
+}
+
 .preview-table-wrap {
   overflow-x: auto;
   background: var(--surface);
@@ -623,6 +662,10 @@ h3 {
   width: 100%;
   min-width: 1040px;
   border-collapse: collapse;
+}
+
+.preview-table.source-table {
+  min-width: 680px;
 }
 
 .preview-table th,

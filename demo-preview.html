@@ -33,129 +33,212 @@
       </div>
 
       <div class="workbook-panel">
-        <div class="sheet-tabs" aria-label="Arbeitsmappe">
-          <span class="sheet-tab active">Bereinigte Übersicht</span>
-          <span class="sheet-tab">Kunden</span>
-          <span class="sheet-tab">Produkte</span>
-          <span class="sheet-tab">Bestellungen</span>
+        <div class="sheet-tabs" role="tablist" aria-label="Arbeitsmappe">
+          <button class="sheet-tab active" type="button" role="tab" aria-selected="true" aria-controls="tab-bereinigt" data-tab="bereinigt">Bereinigte Übersicht</button>
+          <button class="sheet-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-kunden" data-tab="kunden">Kunden</button>
+          <button class="sheet-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-produkte" data-tab="produkte">Produkte</button>
+          <button class="sheet-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-bestellungen" data-tab="bestellungen">Bestellungen</button>
         </div>
 
-        <div class="preview-summary">
-          <div>
-            <span>Eingelesen</span>
-            <strong>8 Bestellungen</strong>
+        <div class="sheet-panel active" id="tab-bereinigt" role="tabpanel">
+          <div class="preview-summary">
+            <div>
+              <span>Eingelesen</span>
+              <strong>8 Bestellungen</strong>
+            </div>
+            <div>
+              <span>Entfernt</span>
+              <strong>1 Duplikat</strong>
+            </div>
+            <div>
+              <span>Exportiert</span>
+              <strong>7 Zeilen</strong>
+            </div>
+            <div>
+              <span>Markiert</span>
+              <strong>4 Hinweise</strong>
+            </div>
           </div>
-          <div>
-            <span>Entfernt</span>
-            <strong>1 Duplikat</strong>
+
+          <div class="check-panel">
+            <h2>Was geprüft wurde</h2>
+            <ul>
+              <li>Bestellungen aus Januar und Februar zusammengeführt</li>
+              <li>doppelte Bestellnummern entfernt</li>
+              <li>fehlende Kunden- oder Produktzuordnung markiert</li>
+              <li>fehlende Mengen und E-Mail-Adressen sichtbar gemacht</li>
+            </ul>
           </div>
-          <div>
-            <span>Exportiert</span>
-            <strong>7 Zeilen</strong>
-          </div>
-          <div>
-            <span>Markiert</span>
-            <strong>4 Hinweise</strong>
+
+          <div class="preview-table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Bestellung</th>
+                  <th>Datum</th>
+                  <th>Kunde</th>
+                  <th>E-Mail</th>
+                  <th>Produkt</th>
+                  <th>Menge</th>
+                  <th>Gesamt</th>
+                  <th>Datenhinweis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>B-3001</td>
+                  <td>2026-01-05</td>
+                  <td>Meyer Bürobedarf</td>
+                  <td>kontakt@meyer-demo.de</td>
+                  <td>Ordner A4</td>
+                  <td>12</td>
+                  <td>40,80 €</td>
+                  <td><span class="status ok">OK</span></td>
+                </tr>
+                <tr>
+                  <td>B-3002</td>
+                  <td>2026-01-09</td>
+                  <td>Studio Nord</td>
+                  <td class="muted">fehlt</td>
+                  <td>Etikettenbogen</td>
+                  <td>4</td>
+                  <td>27,60 €</td>
+                  <td><span class="status warn">E-Mail fehlt</span></td>
+                </tr>
+                <tr>
+                  <td>B-3003</td>
+                  <td>2026-01-15</td>
+                  <td>Kiez Café</td>
+                  <td>info@kiezcafe-demo.de</td>
+                  <td>Kaffeebohnen 1 kg</td>
+                  <td>3</td>
+                  <td>55,50 €</td>
+                  <td><span class="status ok">OK</span></td>
+                </tr>
+                <tr>
+                  <td>B-3004</td>
+                  <td>2026-01-21</td>
+                  <td class="muted">nicht gefunden</td>
+                  <td class="muted">fehlt</td>
+                  <td>Reinigungstücher</td>
+                  <td>8</td>
+                  <td>73,60 €</td>
+                  <td><span class="status warn">Kundendaten fehlen</span></td>
+                </tr>
+                <tr>
+                  <td>B-3005</td>
+                  <td>2026-02-03</td>
+                  <td>Elbe Werkstatt</td>
+                  <td>auftrag@elbe-demo.de</td>
+                  <td>Reinigungstücher</td>
+                  <td>10</td>
+                  <td>92,00 €</td>
+                  <td><span class="status ok">OK</span></td>
+                </tr>
+                <tr>
+                  <td>B-3006</td>
+                  <td>2026-02-11</td>
+                  <td>Meyer Bürobedarf</td>
+                  <td>kontakt@meyer-demo.de</td>
+                  <td class="muted">nicht gefunden</td>
+                  <td>2</td>
+                  <td class="muted">offen</td>
+                  <td><span class="status warn">Produktdaten fehlen</span></td>
+                </tr>
+                <tr>
+                  <td>B-3007</td>
+                  <td>2026-02-18</td>
+                  <td>Studio Nord</td>
+                  <td class="muted">fehlt</td>
+                  <td>Ordner A4</td>
+                  <td class="muted">fehlt</td>
+                  <td class="muted">offen</td>
+                  <td><span class="status warn">Menge fehlt</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="check-panel">
-          <h2>Was geprüft wurde</h2>
-          <ul>
-            <li>Bestellungen aus Januar und Februar zusammengeführt</li>
-            <li>doppelte Bestellnummern entfernt</li>
-            <li>fehlende Kunden- oder Produktzuordnung markiert</li>
-            <li>fehlende Mengen und E-Mail-Adressen sichtbar gemacht</li>
-          </ul>
+        <div class="sheet-panel" id="tab-kunden" role="tabpanel" hidden>
+          <div class="source-note">
+            <strong>Originaldatei: kunden.xlsx</strong>
+            <span>Stammdaten mit einer fehlenden E-Mail-Adresse.</span>
+          </div>
+          <div class="preview-table-wrap">
+            <table class="preview-table source-table">
+              <thead>
+                <tr>
+                  <th>Kunden-ID</th>
+                  <th>Kunde</th>
+                  <th>Stadt</th>
+                  <th>E-Mail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>K-1001</td><td>Meyer Bürobedarf</td><td>Hamburg</td><td>kontakt@meyer-demo.de</td></tr>
+                <tr><td>K-1002</td><td>Studio Nord</td><td>Hamburg</td><td class="muted">fehlt</td></tr>
+                <tr><td>K-1003</td><td>Kiez Café</td><td>Hamburg</td><td>info@kiezcafe-demo.de</td></tr>
+                <tr><td>K-1004</td><td>Elbe Werkstatt</td><td>Lüneburg</td><td>auftrag@elbe-demo.de</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="preview-table-wrap">
-        <table class="preview-table">
-          <thead>
-            <tr>
-              <th>Bestellung</th>
-              <th>Datum</th>
-              <th>Kunde</th>
-              <th>E-Mail</th>
-              <th>Produkt</th>
-              <th>Menge</th>
-              <th>Gesamt</th>
-              <th>Datenhinweis</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>B-3001</td>
-              <td>2026-01-05</td>
-              <td>Meyer Bürobedarf</td>
-              <td>kontakt@meyer-demo.de</td>
-              <td>Ordner A4</td>
-              <td>12</td>
-              <td>40,80 €</td>
-              <td><span class="status ok">OK</span></td>
-            </tr>
-            <tr>
-              <td>B-3002</td>
-              <td>2026-01-09</td>
-              <td>Studio Nord</td>
-              <td class="muted">fehlt</td>
-              <td>Etikettenbogen</td>
-              <td>4</td>
-              <td>27,60 €</td>
-              <td><span class="status warn">E-Mail fehlt</span></td>
-            </tr>
-            <tr>
-              <td>B-3003</td>
-              <td>2026-01-15</td>
-              <td>Kiez Café</td>
-              <td>info@kiezcafe-demo.de</td>
-              <td>Kaffeebohnen 1 kg</td>
-              <td>3</td>
-              <td>55,50 €</td>
-              <td><span class="status ok">OK</span></td>
-            </tr>
-            <tr>
-              <td>B-3004</td>
-              <td>2026-01-21</td>
-              <td class="muted">nicht gefunden</td>
-              <td class="muted">fehlt</td>
-              <td>Reinigungstücher</td>
-              <td>8</td>
-              <td>73,60 €</td>
-              <td><span class="status warn">Kundendaten fehlen</span></td>
-            </tr>
-            <tr>
-              <td>B-3005</td>
-              <td>2026-02-03</td>
-              <td>Elbe Werkstatt</td>
-              <td>auftrag@elbe-demo.de</td>
-              <td>Reinigungstücher</td>
-              <td>10</td>
-              <td>92,00 €</td>
-              <td><span class="status ok">OK</span></td>
-            </tr>
-            <tr>
-              <td>B-3006</td>
-              <td>2026-02-11</td>
-              <td>Meyer Bürobedarf</td>
-              <td>kontakt@meyer-demo.de</td>
-              <td class="muted">nicht gefunden</td>
-              <td>2</td>
-              <td class="muted">offen</td>
-              <td><span class="status warn">Produktdaten fehlen</span></td>
-            </tr>
-            <tr>
-              <td>B-3007</td>
-              <td>2026-02-18</td>
-              <td>Studio Nord</td>
-              <td class="muted">fehlt</td>
-              <td>Ordner A4</td>
-              <td class="muted">fehlt</td>
-              <td class="muted">offen</td>
-              <td><span class="status warn">Menge fehlt</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="sheet-panel" id="tab-produkte" role="tabpanel" hidden>
+          <div class="source-note">
+            <strong>Originaldatei: produkte.xlsx</strong>
+            <span>Produktliste mit Preisen, die später den Bestellungen zugeordnet werden.</span>
+          </div>
+          <div class="preview-table-wrap">
+            <table class="preview-table source-table">
+              <thead>
+                <tr>
+                  <th>Produkt-ID</th>
+                  <th>Produkt</th>
+                  <th>Kategorie</th>
+                  <th>Preis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>P-2001</td><td>Ordner A4</td><td>Büro</td><td>3,40 €</td></tr>
+                <tr><td>P-2002</td><td>Etikettenbogen</td><td>Büro</td><td>6,90 €</td></tr>
+                <tr><td>P-2003</td><td>Kaffeebohnen 1 kg</td><td>Gastro</td><td>18,50 €</td></tr>
+                <tr><td>P-2004</td><td>Reinigungstücher</td><td>Betrieb</td><td>9,20 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet-panel" id="tab-bestellungen" role="tabpanel" hidden>
+          <div class="source-note">
+            <strong>Originaldateien: bestellungen_januar.xlsx und bestellungen_februar.xlsx</strong>
+            <span>Getrennte Bestelllisten mit einem Duplikat und fehlenden bzw. falschen Zuordnungen.</span>
+          </div>
+          <div class="preview-table-wrap">
+            <table class="preview-table source-table">
+              <thead>
+                <tr>
+                  <th>Datei</th>
+                  <th>Bestellung</th>
+                  <th>Datum</th>
+                  <th>Kunden-ID</th>
+                  <th>Produkt-ID</th>
+                  <th>Menge</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Januar</td><td>B-3001</td><td>2026-01-05</td><td>K-1001</td><td>P-2001</td><td>12</td></tr>
+                <tr><td>Januar</td><td>B-3002</td><td>2026-01-09</td><td>K-1002</td><td>P-2002</td><td>4</td></tr>
+                <tr><td>Januar</td><td>B-3003</td><td>2026-01-15</td><td>K-1003</td><td>P-2003</td><td>3</td></tr>
+                <tr><td>Januar</td><td>B-3004</td><td>2026-01-21</td><td class="muted">K-9999</td><td>P-2004</td><td>8</td></tr>
+                <tr><td>Februar</td><td>B-3003</td><td>2026-01-15</td><td>K-1003</td><td>P-2003</td><td>3</td></tr>
+                <tr><td>Februar</td><td>B-3005</td><td>2026-02-03</td><td>K-1004</td><td>P-2004</td><td>10</td></tr>
+                <tr><td>Februar</td><td>B-3006</td><td>2026-02-11</td><td>K-1001</td><td class="muted">P-9999</td><td>2</td></tr>
+                <tr><td>Februar</td><td>B-3007</td><td>2026-02-18</td><td>K-1002</td><td>P-2001</td><td class="muted">fehlt</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -175,5 +258,27 @@
       <a href="widerruf.html">Widerruf</a>
     </nav>
   </footer>
+  <script>
+    const tabs = document.querySelectorAll(".sheet-tab");
+    const panels = document.querySelectorAll(".sheet-panel");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+
+        tabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+
+        panels.forEach((panel) => {
+          const active = panel.id === `tab-${target}`;
+          panel.classList.toggle("active", active);
+          panel.hidden = !active;
+        });
+      });
+    });
+  </script>
 </body>
 </html>
