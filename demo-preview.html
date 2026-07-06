@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Demo-Vorschau | Excel-, Access- & Datenhilfe</title>
+  <meta name="description" content="Vorschau der bereinigten Demo-Datei für Excel- und Datenhilfe.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Datenhilfe</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="index.html#hilfe">Hilfe</a>
+      <a href="index.html#demo">Demo</a>
+      <a href="index.html#preise">Preise</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </header>
+  <div class="workbook-strip" aria-hidden="true">
+    <span class="name-box">E2</span>
+    <span class="formula-label">fx</span>
+    <span class="formula-text">=Duplikate entfernen + fehlende Angaben markieren</span>
+  </div>
+
+  <main class="preview-page">
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Demo-Vorschau</p>
+        <h1>Bereinigte Beispieldatei</h1>
+        <p class="lead">Diese Vorschau zeigt, wie das Ergebnis nach dem Zusammenführen und Prüfen mehrerer Tabellen aussehen kann.</p>
+      </div>
+
+      <div class="workbook-panel">
+        <div class="sheet-tabs" aria-label="Arbeitsmappe">
+          <span class="sheet-tab active">Bereinigte Übersicht</span>
+          <span class="sheet-tab">Kunden</span>
+          <span class="sheet-tab">Produkte</span>
+          <span class="sheet-tab">Bestellungen</span>
+        </div>
+
+        <div class="preview-summary">
+          <div>
+            <span>Eingelesen</span>
+            <strong>8 Bestellungen</strong>
+          </div>
+          <div>
+            <span>Entfernt</span>
+            <strong>1 Duplikat</strong>
+          </div>
+          <div>
+            <span>Exportiert</span>
+            <strong>7 Zeilen</strong>
+          </div>
+          <div>
+            <span>Markiert</span>
+            <strong>4 Hinweise</strong>
+          </div>
+        </div>
+
+        <div class="check-panel">
+          <h2>Was geprüft wurde</h2>
+          <ul>
+            <li>Bestellungen aus Januar und Februar zusammengeführt</li>
+            <li>doppelte Bestellnummern entfernt</li>
+            <li>fehlende Kunden- oder Produktzuordnung markiert</li>
+            <li>fehlende Mengen und E-Mail-Adressen sichtbar gemacht</li>
+          </ul>
+        </div>
+
+        <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>Bestellung</th>
+              <th>Datum</th>
+              <th>Kunde</th>
+              <th>E-Mail</th>
+              <th>Produkt</th>
+              <th>Menge</th>
+              <th>Gesamt</th>
+              <th>Datenhinweis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B-3001</td>
+              <td>2026-01-05</td>
+              <td>Meyer Bürobedarf</td>
+              <td>kontakt@meyer-demo.de</td>
+              <td>Ordner A4</td>
+              <td>12</td>
+              <td>40,80 €</td>
+              <td><span class="status ok">OK</span></td>
+            </tr>
+            <tr>
+              <td>B-3002</td>
+              <td>2026-01-09</td>
+              <td>Studio Nord</td>
+              <td class="muted">fehlt</td>
+              <td>Etikettenbogen</td>
+              <td>4</td>
+              <td>27,60 €</td>
+              <td><span class="status warn">E-Mail fehlt</span></td>
+            </tr>
+            <tr>
+              <td>B-3003</td>
+              <td>2026-01-15</td>
+              <td>Kiez Café</td>
+              <td>info@kiezcafe-demo.de</td>
+              <td>Kaffeebohnen 1 kg</td>
+              <td>3</td>
+              <td>55,50 €</td>
+              <td><span class="status ok">OK</span></td>
+            </tr>
+            <tr>
+              <td>B-3004</td>
+              <td>2026-01-21</td>
+              <td class="muted">nicht gefunden</td>
+              <td class="muted">fehlt</td>
+              <td>Reinigungstücher</td>
+              <td>8</td>
+              <td>73,60 €</td>
+              <td><span class="status warn">Kundendaten fehlen</span></td>
+            </tr>
+            <tr>
+              <td>B-3005</td>
+              <td>2026-02-03</td>
+              <td>Elbe Werkstatt</td>
+              <td>auftrag@elbe-demo.de</td>
+              <td>Reinigungstücher</td>
+              <td>10</td>
+              <td>92,00 €</td>
+              <td><span class="status ok">OK</span></td>
+            </tr>
+            <tr>
+              <td>B-3006</td>
+              <td>2026-02-11</td>
+              <td>Meyer Bürobedarf</td>
+              <td>kontakt@meyer-demo.de</td>
+              <td class="muted">nicht gefunden</td>
+              <td>2</td>
+              <td class="muted">offen</td>
+              <td><span class="status warn">Produktdaten fehlen</span></td>
+            </tr>
+            <tr>
+              <td>B-3007</td>
+              <td>2026-02-18</td>
+              <td>Studio Nord</td>
+              <td class="muted">fehlt</td>
+              <td>Ordner A4</td>
+              <td class="muted">fehlt</td>
+              <td class="muted">offen</td>
+              <td><span class="status warn">Menge fehlt</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="preview-actions">
+        <a class="button primary" href="demo/sample_data/bereinigte_bestellungen.xlsx" download>Excel herunterladen</a>
+        <a class="button secondary" href="index.html#demo">Zurück zur Website</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Datenhilfe. Kleine Excel-, Access- und Datenaufgaben.</p>
+    <nav class="footer-links" aria-label="Rechtliche Links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+      <a href="widerruf.html">Widerruf</a>
+    </nav>
+  </footer>
+</body>
+</html>
